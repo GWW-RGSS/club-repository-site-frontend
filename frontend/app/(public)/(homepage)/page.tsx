@@ -4,14 +4,11 @@ import dividerStyles from "@/app/(public)/_styles/utilities/section-divider.modu
 import { getSchoolYear } from "@/app/_utils/schoolYear";
 import { Metadata } from "next";
 import { getSiteMetadata } from "@/app/_utils/metadata";
-import { getManagementSettings } from "@/app/_lib/site-management";
 import { getPageManagementSettings } from "@/app/_lib/page-management";
 import { getStucoSettings } from "@/app/_lib/stuco-settings";
 // elements
 import Link from "next/link";
 import TickerBar from "./_components/tickerBar";
-import SchoolMap from "@/app/(public)/_components/schoolMap";
-import SchoolLocation from "@/app/_utils/formatLocation";
 import { Suspense } from "react";
 import PublicHeroLoading from "@/app/(public)/_components/publicHeroLoading";
 import AnchorLink from "@/app/(public)/_components/anchorLink";
@@ -80,27 +77,6 @@ async function HomeHero() {
   );
 }
 
-async function FindUsSection() {
-  const management = await getManagementSettings();
-  const [mapsUrl] = SchoolLocation({ management });
-
-  return (
-    <div className={styles.sectionWrap}>
-      <div className={styles.mapSection}>
-        <SchoolMap locations={management?.schoolLocation ?? null} />
-        <a
-          href={mapsUrl ? mapsUrl : "#"}
-          className={styles.mapLink}
-          target='_blank'
-          rel='noopener noreferrer'
-        >
-          View on Google Maps
-        </a>
-      </div>
-    </div>
-  );
-}
-
 async function STUCOImg() {
   const stuco = await getStucoSettings();
   if (!stuco?.groupPhoto) {
@@ -136,9 +112,6 @@ export default function Page() {
       </Suspense>
       <Suspense fallback={null}>
         <STUCOImg />
-      </Suspense>
-      <Suspense fallback={null}>
-        <FindUsSection />
       </Suspense>
     </main>
   );
