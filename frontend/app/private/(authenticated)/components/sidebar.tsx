@@ -1,7 +1,6 @@
 import styles from "@/app/private/(authenticated)/styles/sidebar.module.css";
 import type { Management } from "@/app/_lib/site-management";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import SchoolLocation from "@/app/_utils/formatLocation";
 import { getSchoolYear } from "@/app/_utils/schoolYear";
 //ICONS
 import {
@@ -9,9 +8,8 @@ import {
     faUsers,
     faImages,
     faUser,
-    faPhone,
     faEnvelope,
-    faMap
+    faCircleInfo
 } from "@fortawesome/free-solid-svg-icons";
 
 type SidebarProps = {
@@ -19,7 +17,6 @@ type SidebarProps = {
 };
 
 export default function Sidebar({ management }: SidebarProps) {
-    const [mapsUrl, displayAddress] = SchoolLocation({ management });
     const schoolYear = getSchoolYear();
     return (
         <aside className={styles.sidebar}>
@@ -56,41 +53,20 @@ export default function Sidebar({ management }: SidebarProps) {
 
             <div className={styles.schoolContact}>
                 <div className={styles.contactList}>
-                    <div className={styles.contactRow}>
-                        <FontAwesomeIcon icon={faMap} />
-                        {mapsUrl ? (
-                            <>
-                                <a
-                                    href={mapsUrl}
-                                    target='_blank'
-                                    rel='noopener noreferrer'
-                                    className={styles.desktopOnly}
-                                >
-                                    {displayAddress}
-                                </a>
-                                <a
-                                    href={mapsUrl}
-                                    target='_blank'
-                                    rel='noopener noreferrer'
-                                    className={styles.mobileOnly}
-                                >
-                                    Open In Google Maps
-                                </a>
-                            </>
-                        ) : (
-                            <a>Address unavailable</a>
-                        )}
-                    </div>
-                    <div className={styles.contactRow}>
-                        <FontAwesomeIcon icon={faPhone} />
-                        <p>{management?.schoolPhone}</p>
-                    </div>
-                    <div className={styles.contactRow}>
-                        <FontAwesomeIcon icon={faEnvelope} />
-                        <a href={`mailto:${management?.schoolEmail}`} target='_blank' rel='noopener noreferrer'>
-                            {management?.schoolEmail}
-                        </a>
-                    </div>
+                    {management?.siteContact && (
+                        <div className={styles.contactRow}>
+                            <FontAwesomeIcon icon={faCircleInfo} />
+                            <p>{management.siteContact}</p>
+                        </div>
+                    )}
+                    {management?.schoolEmail && (
+                        <div className={styles.contactRow}>
+                            <FontAwesomeIcon icon={faEnvelope} />
+                            <a href={`mailto:${management.schoolEmail}`} target='_blank' rel='noopener noreferrer'>
+                                {management.schoolEmail}
+                            </a>
+                        </div>
+                    )}
                 </div>
             </div>
         </aside>

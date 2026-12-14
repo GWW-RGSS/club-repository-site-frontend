@@ -1,18 +1,17 @@
 "use client";
 import Link from "next/link";
-import { useCopyToClipboard } from "@/app/(public)/_utils/useCopyToClipboard";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import type { Management } from "@/app/_lib/site-management";
 import styles from "./footer.module.css";
-import SchoolLocation from "@/app/_utils/formatLocation";
 //ICONS
-import { faGlobe, faLocationDot, faPhone } from "@fortawesome/free-solid-svg-icons";
+import { faCircleInfo, faGlobe } from "@fortawesome/free-solid-svg-icons";
 import { faEnvelope } from "@fortawesome/free-regular-svg-icons";
 import { faInstagram, faLinkedin, faYoutube } from "@fortawesome/free-brands-svg-icons";
 
 type ManagementProps = {
   management: Management | null;
   schoolYear: string;
+  councilName: string;
 };
 
 const socialMediaDetails = {
@@ -22,75 +21,31 @@ const socialMediaDetails = {
   OT: { title: "Other", icon: faGlobe },
 } as const;
 
-export default function Footer({ management, schoolYear }: ManagementProps) {
-  const [copyStatus, copiedText, copyToClipboard] = useCopyToClipboard();
-  const [mapsUrl, displayAddress] = SchoolLocation({ management });
+export default function Footer({ management, schoolYear, councilName }: ManagementProps) {
   const hasSocialMedia = (management?.socialMedia.length ?? 0) > 0;
-
-  const handleCopy = async (text: string) => {
-    await copyToClipboard(text);
-  };
 
   return (
     <footer className={styles.siteFooter}>
       <div className={`${styles.footerInner} ${hasSocialMedia ? "" : styles.withoutSocialMedia}`}>
         <div className={styles.footerCol}>
-          <h4>School Info</h4>
-          <div className={styles.link}>
-            <FontAwesomeIcon icon={faLocationDot} className={styles.fas} />
-            {mapsUrl ? (
-              <>
-                <Link
-                  href={mapsUrl}
-                  target='_blank'
-                  rel='noopener noreferrer'
-                  className={`${styles.footerLink} ${styles.desktopOnly}`}
-                >
-                  {displayAddress}
-                </Link>
-                <Link
-                  href={mapsUrl}
-                  target='_blank'
-                  rel='noopener noreferrer'
-                  className={`${styles.footerLink} ${styles.mobileOnly}`}
-                >
-                  Open In Google Maps
-                </Link>
-              </>
-            ) : (
-              <></>
-            )}
-          </div>
-
-          <div className={styles.link}>
-            <FontAwesomeIcon icon={faEnvelope} className={styles.fas} />
-            <Link
-              href={`mailto:${management?.schoolEmail}`}
-              target='_blank'
-              rel='noopener noreferrer'
-              className={styles.footerLink}
-            >
-              {management?.schoolEmail}
-            </Link>
-          </div>
-
-          <div className={styles.link}>
-            <FontAwesomeIcon icon={faPhone} className={styles.fas} />
-            <button
-              type='button'
-              className={styles.desktopOnly}
-              onClick={() => handleCopy(management?.schoolPhone || "")}
-            >
-              {copyStatus === "success" ? `Copied: ${copiedText}` : management?.schoolPhone}
-              {copyStatus === "error" && <p>Failed to copy.</p>}
-            </button>
-            <Link
-              className={`${styles.footerLink} ${styles.mobileOnly}`}
-              href={`tel:${management?.schoolPhone?.replace(/\D/g, "")}`}
-            >
-              {management?.schoolPhone}
-            </Link>
-          </div>
+          <h4>Project Info</h4>
+          {management?.schoolEmail && (
+            <div className={styles.link}>
+              <FontAwesomeIcon icon={faEnvelope} className={styles.fas} />
+              <Link
+                href={`mailto:${management.schoolEmail}`}
+                className={styles.footerLink}
+              >
+                {management.schoolEmail}
+              </Link>
+            </div>
+          )}
+          {management?.siteContact && (
+            <div className={styles.link}>
+              <FontAwesomeIcon icon={faCircleInfo} className={styles.fas} />
+              <p>{management.siteContact}</p>
+            </div>
+          )}
         </div>
 
         {hasSocialMedia && (
@@ -159,10 +114,10 @@ export default function Footer({ management, schoolYear }: ManagementProps) {
       </div>
       <div className={styles.footerBottom}>
         <span>
-          {management?.schoolName} {management?.councilName} {schoolYear ?? ""}
+          {management?.schoolName} {councilName} {schoolYear ?? ""}
         </span>
         <span>
-          &copy; {schoolYear ?? ""} {management?.schoolName} {management?.councilName}. All rights
+          &copy; {schoolYear ?? ""} {management?.schoolName} {councilName}. All rights
           reserved.
         </span>
       </div>
