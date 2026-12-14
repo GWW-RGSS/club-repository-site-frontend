@@ -68,7 +68,7 @@ async function ClubsCta() {
       </h2>
 
       <p>
-        Any {management?.schoolName ?? ""} student can start a new club. Talk to a teacher that is
+        Any student can start a new club. Talk to a teacher that is
         interested with your idea.
       </p>
     </div>
