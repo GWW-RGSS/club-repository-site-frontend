@@ -10,6 +10,7 @@ import Navbar from "./_components/navbar";
 import NavbarSkeleton from "./_components/skeletons/navbarSkeleton";
 import Footer from "./_components/footer";
 import { getManagementSettings } from "./_lib/site-management";
+import { getStucoSettings } from "./_lib/stuco-settings";
 import darkenHex from "@/app/_utils/colorLightenDarken";
 import "@/app/global.css";
 import { getSchoolYear } from "./_utils/schoolYear";
@@ -82,7 +83,10 @@ async function NavbarSlot({
 }
 
 export default async function NotFound() {
-  const management = await getManagementSettings();
+  const [management, stuco] = await Promise.all([
+    getManagementSettings(),
+    getStucoSettings(),
+  ]);
   if (!management) return null;
   const schoolYear = await getSchoolYear();
   const themeStyle = getThemeStyle(management);
@@ -120,7 +124,11 @@ export default async function NotFound() {
 
           <NotFoundActions />
         </div>
-        <Footer management={management} schoolYear={schoolYear} />
+        <Footer
+          management={management}
+          schoolYear={schoolYear}
+          councilName={stuco?.councilName ?? ""}
+        />
       </body>
     </html>
   );
