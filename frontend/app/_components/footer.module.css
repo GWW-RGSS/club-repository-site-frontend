@@ -59,11 +59,12 @@
     background: none;
     border: none;
     padding: 0;
+    margin: 0;
 }
 
 .link {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     margin-bottom: 14px;
     width: fit-content;
     margin-left: -5px;
@@ -87,6 +88,7 @@
 }
 
 .fas {
+    flex: 0 0 auto;
     margin-right: 6px;
 }
 

@@ -32,7 +32,7 @@ async function HomeHero() {
   return (
     <div className='hero homeHero'>
       <TickerBar />
-      <div className={styles.heroBadgeImage}>
+      {/* <div className={styles.heroBadgeImage}>
         {stuco?.stucoLogo && (
           <img
             src={stuco.stucoLogo}
@@ -42,7 +42,7 @@ async function HomeHero() {
             loading='eager'
           />
         )}
-      </div>
+      </div> */}
 
       <div className={styles.heroShape}></div>
       <div className='heroInner'>
