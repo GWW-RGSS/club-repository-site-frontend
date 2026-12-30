@@ -8,6 +8,7 @@ const VALID_TAGS = new Set([
     "clubs",
     "gallery-photos",
     "stuco-settings",
+    "legal",
 ]);
 
 export async function POST(request: NextRequest) {
