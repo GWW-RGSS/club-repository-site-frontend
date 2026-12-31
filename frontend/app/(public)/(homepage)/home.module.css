@@ -251,25 +251,6 @@
     min-height: 1px;
 }
 
-.mapSection {
-    position: relative;
-    overflow: hidden;
-    z-index: 0;
-    margin-bottom: 1.8rem;
-}
-
-
-.mapLink {
-    display: inline-flex;
-    margin-top: 1rem;
-    color: var(--school-primary);
-    font-weight: 700;
-}
-
-.mapLink:hover {
-    text-decoration: underline;
-}
-
 @media (max-width: 768px) {
     .stucoFigure {
         grid-template-columns: minmax(0, 1fr);

@@ -37,7 +37,7 @@ export default function EntryCaptchaGate({
     return (
         <main className={styles.page} aria-labelledby='entry-captcha-title'>
             <section className={styles.card} aria-describedby='entry-captcha-description'>
-                <p className={styles.eyebrow}>{schoolName || "School Council Website"}</p>
+                <p className={styles.eyebrow}>{schoolName}</p>
                 <h1 className={styles.title} id='entry-captcha-title'>
                     Security check
                 </h1>
